@@ -31,6 +31,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const categories = Array.isArray(project.category) ? project.category : [project.category];
   const projectLinks = (
     <>
+      {project.projectUrl && <a href={project.projectUrl} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver proyecto" en="View project" /></a>}
       {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer"><TranslatedText es={project.liveLabelEs ?? 'Ver proyecto'} en={project.liveLabelEn ?? 'View project'} /></a>}
       {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver código" en="View code" /></a>}
     </>
@@ -38,11 +39,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <HomeReveal>
-      <div className={`${styles.project} ${project.galleryLayout === 'two-columns' ? styles.twoColumnGalleryProject : ''} ${project.galleryLayout === 'moca-grid' ? styles.mocaGalleryProject : ''}`}>
+      <div className={`${styles.project} ${project.galleryLayout === 'two-columns' ? styles.twoColumnGalleryProject : ''} ${project.galleryLayout === 'moca-grid' ? styles.mocaGalleryProject : ''} ${project.slug === 'legion-lunari' ? styles.legionLunariGalleryProject : ''}`}>
       <div className={styles.container}>
         <div className={styles.topBar}>
           <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
-          {(project.live || project.github) && (
+          {(project.projectUrl || project.live || project.github) && (
             <nav className={`${styles.cta} ${styles.topCta}`} aria-label="Project links">
               {projectLinks}
             </nav>
@@ -121,32 +122,36 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
 
-        {project.storySections?.map((section, sectionIndex) => (
-          <section className={`${styles.storySection} ${section.layout === 'columns' ? styles.storySectionColumns : ''} ${section.image ? styles.storySectionWithImage : ''}`} key={section.titleEs} aria-labelledby={`project-story-${sectionIndex}`}>
-            <h2 id={`project-story-${sectionIndex}`} className={styles.storyTitle}>
-              <TranslatedText es={section.titleEs} en={section.titleEn} />
-            </h2>
-            <div className={`${styles.storyCopy} ${section.layout === 'columns' ? styles.storyCopyColumns : ''} ${section.layout === 'cards' ? styles.storyCopyCards : ''}`}>
-              {section.bodyEs.split(/\n\s*\n/).map((paragraph, paragraphIndex) => (
-                section.layout === 'cards' ? (
-                  <article className={styles.storyCard} key={paragraphIndex}>
-                    <span className={styles.storyCardNumber}>{paragraphIndex + 1}</span>
-                    <p><TranslatedText es={paragraph} en={section.bodyEn.split(/\n\s*\n/)[paragraphIndex] ?? paragraph} /></p>
-                  </article>
-                ) : (
-                  <p key={paragraphIndex}>
-                    <TranslatedText es={paragraph} en={section.bodyEn.split(/\n\s*\n/)[paragraphIndex] ?? paragraph} />
-                  </p>
-                )
-              ))}
-            </div>
-            {section.image && (
-              <div className={styles.storyImage}>
-                <Image src={section.image} alt={section.imageAlt ?? ''} fill sizes="(max-width: 640px) 100vw, (max-width: 1200px) 40vw, 420px" />
-              </div>
-            )}
-          </section>
-        ))}
+        {project.storySections && (
+          <div className={project.storySectionsLayout === 'side-by-side-cards' ? styles.storySectionCards : undefined}>
+            {project.storySections.map((section, sectionIndex) => (
+              <section className={`${styles.storySection} ${project.storySectionsLayout === 'side-by-side-cards' ? styles.storySectionCard : ''} ${section.layout === 'columns' ? styles.storySectionColumns : ''} ${section.image ? styles.storySectionWithImage : ''}`} key={section.titleEs} aria-labelledby={`project-story-${sectionIndex}`}>
+                <h2 id={`project-story-${sectionIndex}`} className={styles.storyTitle}>
+                  <TranslatedText es={section.titleEs} en={section.titleEn} />
+                </h2>
+                <div className={`${styles.storyCopy} ${section.layout === 'columns' ? styles.storyCopyColumns : ''} ${section.layout === 'cards' ? styles.storyCopyCards : ''}`}>
+                  {section.bodyEs.split(/\n\s*\n/).map((paragraph, paragraphIndex) => (
+                    section.layout === 'cards' ? (
+                      <article className={styles.storyCard} key={paragraphIndex}>
+                        <span className={styles.storyCardNumber}>{paragraphIndex + 1}</span>
+                        <p><TranslatedText es={paragraph} en={section.bodyEn.split(/\n\s*\n/)[paragraphIndex] ?? paragraph} /></p>
+                      </article>
+                    ) : (
+                      <p key={paragraphIndex}>
+                        <TranslatedText es={paragraph} en={section.bodyEn.split(/\n\s*\n/)[paragraphIndex] ?? paragraph} />
+                      </p>
+                    )
+                  ))}
+                </div>
+                {section.image && (
+                  <div className={styles.storyImage}>
+                    <Image src={section.image} alt={section.imageAlt ?? ''} fill sizes="(max-width: 640px) 100vw, (max-width: 1200px) 40vw, 420px" />
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+        )}
 
         {project.typographySpecimens && (
           <section className={styles.typographySection} aria-labelledby="typography-title">
@@ -167,7 +172,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {project.gallery.length > 0 && (
           <section className={`${styles.section} ${project.galleryLayout === 'moca-grid' ? styles.mocaGallerySection : ''}`}>
-            <h2><TranslatedText es="Identidad visual" en="Visual identity" /></h2>
+            <h2>
+              <TranslatedText
+                es={project.slug === 'latitud-sur' || project.slug === 'legion-lunari' ? 'Galería' : 'Identidad visual'}
+                en={project.slug === 'latitud-sur' || project.slug === 'legion-lunari' ? 'Gallery' : 'Visual identity'}
+              />
+            </h2>
           <div className={styles.gallery}>
             {project.gallery.map((image, index) => (
               <div
@@ -176,16 +186,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               >
                 <Image
                   src={image}
-                  alt={project.galleryAlt?.[index] ?? `${project.title}: detalle ${index + 1}`}
+                  alt={project.galleryAlt?.[index] ?? (
+                    image.endsWith('/latitud-sur-mobile.png')
+                      ? 'Diseño de la versión mobile de Latitud Sur'
+                      : `${project.title}: detalle ${index + 1}`
+                  )}
                   fill
                   sizes={project.galleryLayout === 'moca-grid'
-                    ? index <= 2
-                      ? '(max-width: 640px) 100vw, (max-width: 1200px) 33vw, 400px'
-                      : index <= 4
-                        ? '(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 600px'
-                        : index <= 6
-                        ? '(max-width: 640px) 100vw, (max-width: 900px) 100vw, (max-width: 1200px) 83vw, 1000px'
-                        : '100vw'
+                    ? project.gallery.length >= 4 && index === 3
+                      ? '(max-width: 900px) 100vw, (max-width: 1200px) 83vw, 1100px'
+                      : project.gallery.length === 5 && index === 4
+                        ? '(max-width: 1200px) 100vw, 1200px'
+                        : index <= 2
+                          ? '(max-width: 640px) 100vw, (max-width: 1200px) 33vw, 400px'
+                          : index <= 4
+                            ? '(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 600px'
+                            : index <= 6
+                              ? '(max-width: 640px) 100vw, (max-width: 900px) 100vw, (max-width: 1200px) 83vw, 1000px'
+                              : '100vw'
                     : '(max-width: 1200px) 100vw, 1200px'}
                   className={styles.image}
                 />
@@ -195,7 +213,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
 
-        {(project.live || project.github) && (
+        {project.socialPosts && (
+          <section className={`${styles.section} ${styles.socialPostsSection}`} aria-labelledby="social-posts-title">
+            <h2 id="social-posts-title">
+              <TranslatedText es={project.socialPosts.titleEs} en={project.socialPosts.titleEn} />
+            </h2>
+            <p>
+              <TranslatedText es={project.socialPosts.descriptionEs} en={project.socialPosts.descriptionEn} />
+            </p>
+            <div className={styles.socialPostsImage}>
+              <Image
+                src={project.socialPosts.image}
+                alt={project.socialPosts.imageAlt}
+                fill
+                sizes="(max-width: 1200px) 100vw, 1200px"
+                className={styles.image}
+              />
+            </div>
+          </section>
+        )}
+
+        {(project.projectUrl || project.live || project.github) && (
           <section className={styles.cta} aria-label="Project links">
             {projectLinks}
           </section>

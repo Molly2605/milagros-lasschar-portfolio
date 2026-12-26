@@ -234,6 +234,38 @@
   margin: 0 auto 6rem;
 }
 
+.storySectionCards {
+  display: grid;
+  max-width: 1200px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 auto 6rem;
+}
+
+.storySectionCard {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-surface) 14%, transparent);
+}
+
+.storySectionCard .storyTitle {
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+}
+
+.storySectionCard .storyCopy {
+  max-width: none;
+}
+
+.storySectionCard .storyCopy p {
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
 .storySectionColumns {
   width: 100vw;
   max-width: none;
@@ -462,8 +494,30 @@
   aspect-ratio: 4 / 3;
 }
 
-.mocaGalleryProject .galleryItem:nth-child(-n + 3) .image {
-  object-fit: cover;
+.legionLunariGalleryProject .gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.legionLunariGalleryProject .galleryItem {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+}
+
+.legionLunariGalleryProject .galleryItem .image {
+  object-fit: contain;
+}
+
+.legionLunariGalleryProject .galleryItem:nth-child(5) {
+  grid-column: 1 / -1;
+  aspect-ratio: 3592 / 2406;
+}
+
+.socialPostsImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7092 / 2196;
+  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 .mocaGalleryProject .galleryItem:nth-child(4) {
@@ -489,6 +543,20 @@
 .mocaGalleryProject .galleryItem:nth-child(7) {
   grid-column: 1 / -1;
   aspect-ratio: 3510 / 1694;
+}
+
+.mocaGalleryProject .galleryItem:last-child:nth-child(4) {
+  grid-column: 2 / span 10;
+  aspect-ratio: 16 / 9;
+}
+
+.mocaGalleryProject .galleryItem:nth-child(4):nth-last-child(2),
+.mocaGalleryProject .galleryItem:last-child:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.mocaGalleryProject .galleryItem:nth-child(4):nth-last-child(2) {
+  aspect-ratio: 6950 / 2407;
 }
 
 .mocaGalleryProject .galleryItem .image {
@@ -575,6 +643,15 @@
     grid-column: 4 / span 3;
   }
 
+  .mocaGalleryProject .galleryItem:last-child:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  .mocaGalleryProject .galleryItem:nth-child(4):nth-last-child(2),
+  .mocaGalleryProject .galleryItem:last-child:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
   .mocaGalleryProject .galleryItem:nth-child(6),
   .mocaGalleryProject .galleryItem:nth-child(7) {
     grid-column: span 6;
@@ -596,7 +673,15 @@
     grid-template-columns: 1fr;
   }
 
+  .storySectionCards {
+    grid-template-columns: 1fr;
+  }
+
   .typographyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .legionLunariGalleryProject .gallery {
     grid-template-columns: 1fr;
   }
 

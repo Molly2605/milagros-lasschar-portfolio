@@ -14,6 +14,7 @@ export interface PortfolioItem {
     role: string[];
     timeline?: string;
     tools: string[];
+    projectUrl?: string;
     live?: string;
     liveLabelEs?: string;
     liveLabelEn?: string;
@@ -24,6 +25,15 @@ export interface PortfolioItem {
     presentation?: string[];
     galleryLayout?: 'two-columns' | 'moca-grid';
     galleryAlt?: string[];
+    socialPosts?: {
+        titleEs: string;
+        titleEn: string;
+        descriptionEs: string;
+        descriptionEn: string;
+        image: string;
+        imageAlt: string;
+    };
+    storySectionsLayout?: 'side-by-side-cards';
     storySections?: { titleEs: string; titleEn: string; bodyEs: string; bodyEn: string; image?: string; imageAlt?: string; layout?: 'columns' | 'cards' }[];
     typographySpecimens?: { family: string; weight: string; lines: string[] }[];
 }
@@ -135,6 +145,7 @@ export const portfolioItems: PortfolioItem[] = [
         ],
         role: ['Diseñadora gráfica', 'Branding e identidad visual', 'Estrategia de marca: voz, visión y valores'],
         tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+        live: 'https://www.behance.net/gallery/259024263/MOCA-CAFETERIA?platform=direct',
     },
 
     {
@@ -168,35 +179,59 @@ export const portfolioItems: PortfolioItem[] = [
         previewImage:
             '/images/work/legion-lunari/legion-lunari-preview.png',
 
-        gallery: [],
+        gallery: [
+            '/images/work/legion-lunari/legion-lunari-web.png',
+            '/images/work/legion-lunari/legion-lunari-web-2.png',
+            '/images/work/legion-lunari/legion-lunari-web-3.png?v=2',
+            '/images/work/legion-lunari/legion-lunari-web-4.png?v=1',
+            '/images/work/legion-lunari/legion-lunari-mobile.png',
+        ],
+        galleryAlt: [
+            'Diseño web de Legion Lunari: portada',
+            'Diseño web de Legion Lunari: sección de la comunidad',
+            'Diseño web de Legion Lunari: sección de misión',
+            'Diseño web de Legion Lunari: cuarta sección',
+            'Diseño de la versión mobile de Legion Lunari',
+        ],
+        lastGalleryImageIsBranding: false,
+        socialPosts: {
+            titleEs: 'Posts para redes sociales',
+            titleEn: 'Social media posts',
+            descriptionEs: 'Como parte de la comunidad, durante mi etapa como diseñadora creé piezas para redes sociales, como flyers para Watch Party, recordatorios y memes.',
+            descriptionEn: 'As part of the community, during my time as a designer I created social media graphics, including Watch Party flyers, reminders, and memes.',
+            image: '/images/work/legion-lunari/legion-lunari-post-web.png',
+            imageAlt: 'Flyers para redes sociales de Legion Lunari: Watch Party, recordatorios y memes',
+        },
 
         description:
-            'Proyecto de diseño gráfico e identidad visual para Legion Lunari. La presentación reúne las piezas visuales desarrolladas para el proyecto.',
+            'Colaboré en el desarrollo del sitio web de Legión Lunari, aplicando estilos a componentes compartidos y creando piezas gráficas para sus redes sociales.',
         descriptionEn:
-            'A graphic design and visual identity project for Legion Lunari. The presentation brings together the visual pieces created for the project.',
+            'I collaborated on the Legion Lunari website, styling shared components and creating graphics for its social media.',
+        storySectionsLayout: 'side-by-side-cards',
+        storySections: [
+            {
+                titleEs: '¿Qué es Legión Lunari?',
+                titleEn: 'What is Legion Lunari?',
+                bodyEs: 'Legión Lunari es una comunidad dedicada a crear espacios seguros y competitivos para mujeres dentro de League of Legends.\n\nOrganiza eventos, torneos, concursos, mentorías y experiencias digitales y presenciales, conectando a miles de jugadoras de toda Latinoamérica.',
+                bodyEn: 'Legion Lunari is a community dedicated to creating safe, competitive spaces for women in League of Legends.\n\nIt organizes events, tournaments, contests, mentorships, and digital and in-person experiences, connecting thousands of players across Latin America.',
+            },
+            {
+                titleEs: 'Nuestra misión',
+                titleEn: 'Our mission',
+                bodyEs: 'Una comunidad activa, segura e inclusiva.\n\nFortalecer y hacer crecer una comunidad gamer femenina donde cada mujer pueda ser ella misma, expresarse y disfrutar de League of Legends sin miedo a ser juzgada.',
+                bodyEn: 'An active, safe, and inclusive community.\n\nTo strengthen and grow a women-led gaming community where every woman can be herself, express herself, and enjoy League of Legends without fear of judgment.',
+            },
+        ],
 /*  */
-        role: ['Graphic Designer', 'Visual Identity Designer'],
+        role: ['Desarrollo colaborativo de la web', 'Estilizado de componentes', 'Diseño de piezas para redes sociales'],
 
-        tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+        tools: ['HTML', 'CSS', 'JavaScript', 'Adobe Illustrator', 'Adobe Photoshop'],
 
         live: 'https://legionlunari.org/',
         liveLabelEs: 'Ver web',
         liveLabelEn: 'View website',
+        projectUrl: 'https://www.behance.net/gallery/216763943/LEGION-LUNARI?platform=direct',
 
-        presentation: [
-            '/images/work/legion-lunari/legion-lunari-presentation-1.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-2.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-3.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-4.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-5.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-6.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-7.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-8.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-9.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-10.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-11.png',
-            '/images/work/legion-lunari/legion-lunari-presentation-12.png',
-        ],
     },
 
     {
@@ -412,17 +447,41 @@ export const portfolioItems: PortfolioItem[] = [
         previewImage:
             '/images/work/latitud-sur/latitud-sur-preview.png',
 
+        heroImage: '/images/work/latitud-sur/latitud-sur-show-branding.png',
+        heroImageAlt: 'Aplicación de la identidad visual de Latitud Sur',
+
         // Galería
         gallery: [
-            '/images/work/latitud-sur/latitud-sur-show-2.png',
-            '/images/work/latitud-sur/latitud-sur-show-3.png',
-            '/images/work/latitud-sur/latitud-sur-show-branding.png',
+            '/images/work/latitud-sur/latitud-sur-1.png',
+            '/images/work/latitud-sur/latitud-sur-2.png',
+            '/images/work/latitud-sur/latitud-sur-3.png',
+            '/images/work/latitud-sur/latitud-sur-mobile.png?v=2',
+            '/images/work/latitud-sur/latitud-sur-4.png',
         ],
+        galleryLayout: 'moca-grid',
+        lastGalleryImageIsBranding: false,
 
         description:
             'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo de desarrollo web y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
         descriptionEn:
             'I designed and developed the UX/UI experience for a travel agency CRM, led the web development team, and managed the Salesforce configuration. I defined user flows, information architecture, and automations to optimize internal processes and create a more intuitive, efficient platform aligned with business needs.',
+
+        storySections: [
+            {
+                titleEs: 'Overview',
+                titleEn: 'Overview',
+                bodyEs: 'Este proyecto se desarrolló como parte de una experiencia práctica de beca en Salesforce Argentina. La propuesta fue aprender conceptos de CRM a partir de un caso de prueba para Latitud Sur, una agencia de viajes argentina que aún no tenía sitio web.\n\nEl resultado integra una landing page para explorar destinos y un formulario conectado a Salesforce mediante Web-to-Lead, mostrando el recorrido desde el descubrimiento de una propuesta de viaje hasta la captura y gestión de un potencial cliente.',
+                bodyEn: 'This project was developed as part of a hands-on internship experience at Salesforce Argentina. The brief was to learn CRM concepts through a test case for Latitud Sur, an Argentine travel agency that did not yet have a website.\n\nThe outcome combines a travel landing page for exploring destinations with a form connected to Salesforce through Web-to-Lead, presenting the journey from discovering a travel experience to capturing and managing a prospective customer.',
+                layout: 'columns',
+            },
+            {
+                titleEs: 'Concepto de marca',
+                titleEn: 'Brand concept',
+                bodyEs: 'Latitud Sur se concibió como una agencia de viajes argentina dedicada a inspirar y facilitar el descubrimiento de destinos auténticos y menos explorados. A través de itinerarios personalizados, propone experiencias que conectan a cada viajero con la cultura local, la naturaleza y prácticas más sostenibles, más allá del turismo masivo.\n\nLa propuesta surgió también como una forma de impulsar el turismo en Argentina y apoyar a pequeños pueblos y emprendimientos que dependen de esta actividad, promoviendo el desarrollo de sus comunidades.\n\nPara fomentar el turismo durante todo el año, se pensaron paquetes para distintos meses y temporadas. Cada propuesta se adapta a su época para distribuir la demanda entre temporada alta y baja y mantener activos los destinos durante más tiempo.',
+                bodyEn: 'Latitud Sur was envisioned as an Argentine travel agency dedicated to inspiring and enabling the discovery of authentic, less-explored destinations. Through personalized itineraries, it offers experiences that connect travelers with local culture, nature, and more sustainable practices beyond mass tourism.\n\nThe concept also emerged as a way to encourage tourism in Argentina and support small towns and businesses that rely on it, contributing to the development of their communities.\n\nTo promote travel throughout the year, packages were designed for different months and seasons. Each offering adapts to its time of year, balancing peak and off-peak demand and keeping destinations active for longer.',
+                layout: 'cards',
+            },
+        ],
 
         role: [
             'UX/UI Designer', 'Web Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
@@ -447,7 +506,7 @@ export const portfolioItems: PortfolioItem[] = [
             'Google Workspace',
         ],
 
-        live: 'https://molly2605.github.io/Latitud-Sur/',
+        live: 'https://molly2605.github.io/latitud-sur-web/',
 
         github: 'https://github.com/Molly2605/Latitud-Sur',
     },
