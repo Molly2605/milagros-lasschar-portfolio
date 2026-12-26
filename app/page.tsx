@@ -19,8 +19,6 @@ const services = [
     href: '/design',
     title: 'Diseño',
     titleEn: 'Design',
-    category: '01 / PRODUCTO & UX/UI',
-    categoryEn: '01 / PRODUCT & UX/UI',
     tags: [
       { es: 'Diseño UX/UI', en: 'UX/UI Design' },
       { es: 'Sistemas de diseño', en: 'Design systems' },
@@ -36,8 +34,6 @@ const services = [
     href: '/software-developer',
     title: 'Desarrollo de software',
     titleEn: 'Software development',
-    category: '02 / DESARROLLO FRONT-END',
-    categoryEn: '02 / FRONT-END DEVELOPMENT',
     tags: [
       { es: 'React & Next.js', en: 'React & Next.js' },
       { es: 'TypeScript', en: 'TypeScript' },
@@ -69,42 +65,24 @@ export default function Home() {
       <div className={styles.home}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroFrame}>
-            <Image
-              src="/images/personal/gif-leafs-optimized.gif"
-              alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, 95vw"
-              className={styles.heroBackground}
-              unoptimized
-              aria-hidden="true"
-            />
-            <div className={styles.heroScrim} aria-hidden="true" />
             <div className={styles.heroContent}>
               <div className={styles.heroCopy}>
-                <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
-                  <span className={styles.normalName}>
-                    <span className={styles.visuallyHidden}>Milagros Belén Lasschar</span>
-                    <Image src="/images/personal/full-name-curive.png" alt="" width={1200} height={600} priority sizes="(max-width: 768px) 88vw, 900px" className={styles.fullName} aria-hidden="true" />
-                  </span>
-                  <span className={styles.argentinaName}>
-                    <span className={styles.nameFirst}>Milagros Belén</span>{' '}
-                    <span className={styles.italic}>Lasschar.</span>
-                  </span>
+                <h1 id="hero-title" className={styles.heroTitle}>
+                  Milagros Belén <span className={styles.heroNameAccent}>Lasschar.</span>
                 </h1>
-                <p className={styles.heroSubtitle}><TranslatedText
-                  es="¡Hola! ¡Bienvenida/o! Me llaman Molly.
-                 Soy Software Developer y diseñadora UX/UI, con experiencia como Administradora CRM Salesforce y Salesforce Developer.
-
-Además de mi trabajo profesional, acá comparto proyectos, aprendizajes, ideas y cosas que voy creando o ayudando a resolver para diferentes personas en el día a día."
-                  en="Hi! Welcome! They call me Molly.
-
-I'm a Software Developer and UX/UI Designer, with experience as a Salesforce CRM Administrator and Salesforce Developer.
-
-Besides my professional work, I share projects, things I'm learning, ideas, and things I create or help different people solve in my day-to-day life."
-                /></p>
+                <p className={styles.heroSubtitle}>
+                  <TranslatedText
+                    es="Soy developer y diseñadora gráfica y UX/UI, aunque muchos me dicen Molly. Acá comparto mis diseños, proyectos en los que colaboré y trabajos en los que ayudé a otras personas. También tengo un blog, donde cuento un poco de mi vida y de lo que voy aprendiendo."
+                    en="I'm a developer and a graphic and UX/UI designer, though most people call me Molly. Here I share my designs, collaborative projects, and work I've done to help others. I also write about my life and what I'm learning along the way."
+                  />
+                </p>
                 <div className={styles.heroActions}>
-                  <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
-                  <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /></Link>
+                  <Link href="/portfolio" className={styles.primaryButton}>
+                    <TranslatedText es="Ver proyectos" en="View projects" />
+                  </Link>
+                  <Link href="/contact" className={styles.textButton}>
+                    <TranslatedText es="Contactarme" en="Contact me" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -180,16 +158,15 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
             <article className={styles.serviceCard} key={service.href} data-scroll-reveal>
               <Link href={service.href} className={styles.serviceLink}>
                 <div className={styles.serviceContent}>
-                  <span className={styles.serviceEyebrow}>
+                  <h2 className={styles.serviceTitle}>
                     <span className={styles.serviceIcon} aria-hidden="true">{service.href === '/design' ? '✳' : '</>'}</span>
-                    <TranslatedText es={service.category} en={service.categoryEn} />
-                  </span>
-                  <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
+                    <TranslatedText es={service.title} en={service.titleEn} />
+                  </h2>
                   <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
                   <ul className={styles.serviceTags} aria-label="Áreas y tecnologías">
                     {service.tags.map((tag) => <li className={styles.serviceTag} key={tag.es}><TranslatedText es={tag.es} en={tag.en} /></li>)}
                   </ul>
-                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /><span aria-hidden="true"> →</span></span>
+                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /></span>
                 </div>
               </Link>
             </article>

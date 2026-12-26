@@ -8,7 +8,6 @@ import styles from './NormalModeParticles.module.css';
 const vertexShader = /* glsl */ `
   attribute vec3 position;
   attribute vec4 random;
-  attribute vec3 color;
 
   uniform mat4 modelMatrix;
   uniform mat4 viewMatrix;
@@ -17,13 +16,7 @@ const vertexShader = /* glsl */ `
   uniform float uSpread;
   uniform float uBaseSize;
 
-  varying vec4 vRandom;
-  varying vec3 vColor;
-
   void main() {
-    vRandom = random;
-    vColor = color;
-
     vec3 pos = position * uSpread;
     pos.z *= 8.0;
 
@@ -41,24 +34,25 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   precision highp float;
 
-  uniform float uTime;
-  varying vec4 vRandom;
-  varying vec3 vColor;
+  uniform vec3 uColor;
+  uniform float uOpacity;
 
   void main() {
     vec2 centeredPoint = gl_PointCoord - vec2(0.5);
     float distanceFromCenter = length(centeredPoint);
     if (distanceFromCenter > 0.5) discard;
 
-    gl_FragColor = vec4(vColor, 1.0);
+    gl_FragColor = vec4(uColor, uOpacity);
   }
 `;
-
-const palette = ['#FFFFFF'];
 
 function hexToRgb(hex: string): [number, number, number] {
   const value = Number.parseInt(hex.slice(1), 16);
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
+}
+
+function getAccentColor(): [number, number, number] {
+  return hexToRgb(getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim());
 }
 
 export default function NormalModeParticles() {
@@ -102,7 +96,6 @@ export default function NormalModeParticles() {
     const count = 300;
     const positions = new Float32Array(count * 3);
     const randoms = new Float32Array(count * 4);
-    const colors = new Float32Array(count * 3);
 
     for (let index = 0; index < count; index += 1) {
       const angle = Math.random() * Math.PI * 2;
@@ -110,13 +103,11 @@ export default function NormalModeParticles() {
       const depth = (Math.random() * 2 - 1) * 0.8;
       positions.set([Math.cos(angle) * radius, Math.sin(angle) * radius, depth], index * 3);
       randoms.set(Array.from({ length: 4 }, () => Math.random()), index * 4);
-      colors.set(hexToRgb(palette[Math.floor(Math.random() * palette.length)]), index * 3);
     }
 
     const geometry = new Geometry(gl, {
       position: { size: 3, data: positions },
       random: { size: 4, data: randoms },
-      color: { size: 3, data: colors },
     });
 
     const program = new Program(gl, {
@@ -126,9 +117,19 @@ export default function NormalModeParticles() {
         uTime: { value: 0 },
         uSpread: { value: 10 },
         uBaseSize: { value: 100 },
+        uColor: { value: getAccentColor() },
+        uOpacity: { value: 0.72 },
       },
       transparent: true,
       depthTest: false,
+    });
+
+    const paletteObserver = new MutationObserver(() => {
+      program.uniforms.uColor.value = getAccentColor();
+    });
+    paletteObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-palette', 'data-contrast', 'data-theme'],
     });
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
@@ -164,6 +165,7 @@ export default function NormalModeParticles() {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('pointermove', onPointerMove);
       resizeObserver.disconnect();
+      paletteObserver.disconnect();
       geometry.remove();
       program.remove();
       if (container.contains(gl.canvas)) container.removeChild(gl.canvas);

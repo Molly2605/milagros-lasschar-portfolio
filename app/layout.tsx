@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 
-import {
-  Inter,
-  Manrope,
-  Montserrat,
-  Playfair_Display,
-} from "next/font/google";
+import { Manrope } from "next/font/google";
 
 import "./globals.css";
 
@@ -17,28 +12,11 @@ import PageLoader from "@/components/PageLoader";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ArgentinaModeProvider } from "@/components/ArgentinaModeProvider";
 import AccessibilityTools from "@/components/AccessibilityTools";
+import PixelSnow from "@/components/PixelSnow";
 
 /* import "@n8n/chat/style.css"; */
 
 /* import LumyChat from "@/components/LumyChat"; */
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -127,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable}`}
+      className={manrope.variable}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
@@ -149,6 +127,29 @@ export default function RootLayout({
         <PageLoader />
 
         <ArgentinaModeProvider>
+          <PixelSnow
+            className="pixel-snow-background"
+            color="#ffffff"
+            variant="snowflake"
+            density={0.5}
+            speed={1}
+            wind={0.25}
+            flakeSize={1}
+            pixelSize={3}
+            glow={0.8}
+            mouseInteraction
+            sway={0.5}
+            twinkle={0.35}
+            accumulate={false}
+            depth={0.6}
+            brightness={1}
+            fade={0}
+            opacity={0.45}
+            intro
+            lightMode={false}
+            aria-hidden="true"
+          />
+          {/* NormalModeParticles remains in components but is intentionally not mounted. */}
           <LanguageProvider>
             <AccessibilityTools />
             <Navbar />

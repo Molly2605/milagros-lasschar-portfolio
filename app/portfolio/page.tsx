@@ -23,7 +23,7 @@ export default function Portfolio() {
       <div className={styles.portfolio}>
         <div className={styles.container}>
           <section className={styles.header}>
-            <h1 className={styles.title} data-heading="script-title">Portfolio</h1>
+            <h1 className={styles.title}>Portfolio</h1>
             <p className={styles.subtitle}>
               {locale === 'en' ? 'Design and web development projects' : 'Proyectos de diseño y desarrollo web'}
             </p>
