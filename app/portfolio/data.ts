@@ -182,8 +182,8 @@ export const portfolioItems: PortfolioItem[] = [
         gallery: [
             '/images/work/legion-lunari/legion-lunari-web.png',
             '/images/work/legion-lunari/legion-lunari-web-2.png',
-            '/images/work/legion-lunari/legion-lunari-web-3.png?v=2',
-            '/images/work/legion-lunari/legion-lunari-web-4.png?v=1',
+            '/images/work/legion-lunari/legion-lunari-web-3.png',
+            '/images/work/legion-lunari/legion-lunari-web-4.png',
             '/images/work/legion-lunari/legion-lunari-mobile.png',
         ],
         galleryAlt: [
@@ -455,7 +455,7 @@ export const portfolioItems: PortfolioItem[] = [
             '/images/work/latitud-sur/latitud-sur-1.png',
             '/images/work/latitud-sur/latitud-sur-2.png',
             '/images/work/latitud-sur/latitud-sur-3.png',
-            '/images/work/latitud-sur/latitud-sur-mobile.png?v=2',
+            '/images/work/latitud-sur/latitud-sur-mobile.png',
             '/images/work/latitud-sur/latitud-sur-4.png',
         ],
         galleryLayout: 'moca-grid',
